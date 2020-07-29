@@ -34,8 +34,9 @@
 
 # 3. 디자인
 ## 3.1 Multilevel queue scheduler
-- 흐름도<br>
 
+- 흐름도<br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_scheduling.png" width="600px">
 
 scheduler가 호출되면 먼저 pid가 짝수인 프로세스가 있는지 확인한다. pid가 짝수인 프로세스가 존재한다면 그 프로세스들에게 cpu를 할당한다.<br>
 pid가 짝수인 프로세스가 없다면, pid가 홀수인 프로세스만 존재한다는 것이므로 FCFS로 스케줄링 하기 위해서 현재 pid가 가장 작은 프로세스에게 cpu를 할당한다.
