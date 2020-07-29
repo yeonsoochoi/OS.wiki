@@ -44,7 +44,7 @@ pid가 짝수인 프로세스가 없다면, pid가 홀수인 프로세스만 존
 
 ## 3.2 MLFQ scheduler
 - 흐름도<br>
-![mlfq_scheduling](/uploads/be6b2858cb28bc2989abe7facf07ceac/mlfq_scheduling.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_scheduling.png" width="600px">
 
 scheduler가 호출되면 q0에서 q(k-1)까지 큐를 q0부터 순서대로 확인한다. 큐가 모두 비어있다면 priority boosting을 시행하고, 비어있지 않은 큐를 발견하는 순간 해당 큐에서 priority가 가장 높은 프로세스를 찾는다.<br>
 프로세스의 ticks과 해당 큐의 time quantum을 비교하여, time quantum을 모두 사용하지 않았다면 해당 프로세스에게 cpu를 할당한다. 모두 사용했다면 해당 큐가 마지막 큐인지 아닌지를 확인한다.<br>
@@ -616,15 +616,15 @@ user가 yield()나 sleep()을 호출했을 시 해당 프로세스의 큐를 L0,
 # 6. 실행결과
 ## 6.1 multilevel sceduling
 ### 1. [test1]<br>
-![multilevel_example_1](/uploads/95e2c03e4cc0714c3ba46e113496d6e4/multilevel_example_1.png)
-![multilevel_example_2_test_1_finished_](/uploads/069ff4007620a5c38739be8e090215c2/multilevel_example_2_test_1_finished_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_1(1).png" width="200px">
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_1(2).png" width="200px"> <br>
 짝수 pid를 가진 프로세스들이 라운드로빈 방식으로 출력이 되고 이후 홀수 pid를 가진 프로세스들이 FCFS방식으로 출력이 됨을 볼 수 있다.<br><br>
 ### 2. [test2]<br>
-![multilevel_example_3_test2_finished_](/uploads/9cd4b57f58aba9248c0c2e4572012e93/multilevel_example_3_test2_finished_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_2.png" width="400px"><br>
 짝수 프로세스들이 먼저 끝나고, 그 다음 홀수 프로레스가 끝남을 볼 수 있다.<br>
 또한 짝수 프로세스들 중 pid가 더 작은 프로세스가 먼저 출력되고, 홀수 프로세스들 중에서도 pid가 더 작은 프로세스가 먼저 출력이됨을 확인할 수 있다.<br><br>
 ### 3. [test3]<br>
-![multilevel_example_4_test3_finished_](/uploads/1de819c0b1141ccaabbef41b550160db/multilevel_example_4_test3_finished_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_3.png" width="200px"><br>
 test code에 sleep이 존재하고, sleeping 상태의 프로세스는 고려하지 않기 때문에, [test2]처럼 짝수가 홀수보다 먼저 출력이 되고, 짝수끼리 또는 홀수끼리는 pid가 작은 프로세스먼저 출력이 되는 순서가 반복됨을 볼 수 있다.<br><br>
 
 
@@ -633,40 +633,40 @@ test code에 sleep이 존재하고, sleeping 상태의 프로세스는 고려하
 k=3일때는 L0,L1,L2 까지만 사용하고, K=5일때는 L0부터 L4까지 사용함을 알 수 있다.
 ### 1. [test1]<br>
 k=3
-![mlfq_example_1_k_3_](/uploads/d3870bac748939336e0a47bedc9823e0/mlfq_example_1_k_3_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_1(k=3).png" width="200px">
 k=5
-![mlfq_example_1_k_5_](/uploads/f2b1a3a95b78a9ebb78f6fc2536cc3cd/mlfq_example_1_k_5_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_1(k=5).png" width="200px"><br>
 모든 프로세스가 자신에게 주어진 quantum을 전부 쓰고, 비슷한 시기에 낮은 레벨로 내려가기 때문에 프로세스들이 모두 비슷한 시기에 끝이난다. 때문에 프로그램을 실행할 때 마다 프로세스들이 순서없이 출력된다.<br><br>
 ### 2. [test2]<br>
 k=3
-![mlfq_example_2_k_3_](/uploads/b3de87984de661bfc47cf4ac90f0b82c/mlfq_example_2_k_3_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_2(k=3).png" width="200px">
 k=5
-![mlfq_example_2_k_5_](/uploads/8b62ac4ed57124a8f9b6ee6766b28972/mlfq_example_2_k_5_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_2(k=5).png" width="200px"><br>
 전체적인 시간 사용량은 결국 비슷해지기 때문에 끝 나는 시간이 비슷함을 볼 수 있다.<br><br>
 ### 3. [test3]<br>
 k=3
-![mlfq_example_3_k_3_](/uploads/7a75bee1e6661bccf1ccc355dba70410/mlfq_example_3_k_3_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_3(k=3).png" width="200px">
 k=5
-![mlfq_example_3_k_5_](/uploads/5fa5feb8d21bd8e15b7de2e3197f0c26/mlfq_example_3_k_5_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_3(k=5).png" width="200px"><br>
 yield가 호출될 때 마다 큐 level을 L0로 초기화하기 때문에, 루프를 돌 때 마다 yield()를 호출하는 이 예시에선 L0만을 사용하게된다.<br> 
 이들 중 priority가 높은 값은 pid가 큰 값이므로, pid가 큰 값부터 내림차순으로 순차적으로 출력됨을 볼 수 있다.<br><br>
 ### 4. [test4]<br>
 k=3
-![mlfq_example_4_k_3_](/uploads/fcaa25b1fc941ec2e63c0dc4f2b65e89/mlfq_example_4_k_3_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_4(k=3).png" width="200px">
 k=5
-![mlfq_example_4_k_5_](/uploads/6e81ed02878a5bee55c48c5a7d41aa01/mlfq_example_4_k_5_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_4(k=5).png" width="200px"><br>
 sleep을 매번 호출하기 때문에 [test3]예시처럼 L0만 사용하게되고 pid가 높은 프로세스에게 높은 priority를 주었기 때문에, pid가 높은 값부터 내림차순으로 한번에 출력이 되는 것을 볼 수 있다.<br><br>
 ### 5. [test5]<br>
 k=3
-![mlfq_example_5_k_3_](/uploads/8057d39a095afccea9c96a6996aa797f/mlfq_example_5_k_3_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_5(k=3).png" width="200px">
 k=5
-![mlfq_example_5_k_5_](/uploads/619e22ff43bd1b1562a04cb2e37ba367/mlfq_example_5_k_5_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_5(k=5).png" width="200px"><br>
 오름차순으로 출력이 됨을 볼 수 있다.<br><br>
 ### 6. [test6]<br>
 k=3
-![mlfq_example_6_k_3_](/uploads/bf2f72efcc3c4a7f22a7fae24e78ce5c/mlfq_example_6_k_3_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_6(k=3).png" width="200px">
 k=5
-![mlfq_example_6_k_5_](/uploads/774015ff8cf23a93a2c755f7bd401a76/mlfq_example_6_k_5_.png)
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_6(k=5).png" width="200px"><br>
 setpriority가 올바른 호출이면 0, 해당 pid가 없거나, 부모가 자식의 priority를 세팅하는 경우가 아니라면 -1, pid가 0 이상 10 이하가 아닐 경우 -2를 반환하기 때문에, wrong message가 출력되지 않고 Done 메세지가 정상적으로 출력됨을 볼 수 있다.<br><br>
 
 
