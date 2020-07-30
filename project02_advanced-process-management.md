@@ -64,7 +64,7 @@ pmanager실행 시 password를 입력받아 암호가 일치하는 경우만 실
 
 # 3. 디자인
 ## 3.1 Shared memory
-![스크린샷_2020-06-07_오후_8.43.34](/uploads/200bbacd6cb9010a0d39438986c22537/스크린샷_2020-06-07_오후_8.43.34.png)
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/shared_memory_design.png" width="600px">
 <br>
 색칠된 부분의 아래부분은 user영역, 윗 부분은 kernel영역을 뜻한다.<br>
 shared memory를 kernel영역에 구현하였다.<br>
@@ -923,46 +923,48 @@ exit 명령어 입력 시, break로 while문을 빠져나가고 아래 exit()를
 # 6. 실행결과
 
 ## 6.1 Administrator Mode
-![p2_admin_test](/uploads/e322cfbcd3c330fc8a884dbd891d4ae7/p2_admin_test.png)
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/admin_test.png" width = "400px">
 <br>
 p2_admin_test 실행<br>
+<br>
 password를 정확히 입력했을 시 getadmin, setmemorylimit가 0을 return하고 exec2가 정상동작한다<br>
 다른 password를 입력했을 시 모두 -1을 return하고 있다.
 <br><br>
 
 ## 6.2 Custom Stack Size
-![p2_stack_test](/uploads/160d4181633396e5e835f533b26b40a4/p2_stack_test.png)
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/p2_stack_test_1.png" width = "600px">
 <br>
 p2_stack_test 실행.<br>
-stacksize를 1로 주었을 때와 3으로 주었을 때, depth에 차이가 남을 알 수 있다.<br>
-![p2_stack_test_under1__upper_100](/uploads/819126dfd4d840f274bb01463ee724c2/p2_stack_test_under1__upper_100.png)
 <br>
+stacksize를 1로 주었을 때와 3으로 주었을 때, depth에 차이가 남을 알 수 있다.<br>
+<br>
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/p2_stack_test_error.png" width = "600px">
+<br><br>
 stacksize로 1미만 100초과로 준 경우 오류가 발생한다.
 <br><br>
 
 ## 6.3 Per-process Memory Limit
-![memory_limit_test](/uploads/ca3551c38ff876c573708137cc8cc04d/memory_limit_test.png)
+<img src= "https://github.com/yeonsoochoi/OS/blob/master/images/project02/p2_memory_limit.png" width = "600px">
 <br>
 p2_memory_test 실행.<br>
-처음 실행 후 list로 파일 정보를 출력해보면 p2_memory_test의 memory size가 45056이었지만, 시간이 지난 후 list시 77824로 증가함을 볼 수 있다.<br><br>
-이후 memlim을 통해 limit을 100000으로 설정후, memory size가 그 이상 커지려 하면 더이상 커지지 않게 됨을 볼 수 있다.<br><br>
-![setmemorylimit__success_fail](/uploads/63d8186e7c122dc2c26a1719feb10f4c/setmemorylimit__success_fail.png)
 <br>
+처음 실행 후 list로 파일 정보를 출력해보면 p2_memory_test의 memory size가 45056이었지만, 시간이 지난 후 list시 77824로 증가함을 볼 수 있다.<br>
+이후 memlim을 통해 limit을 100000으로 설정후, memory size가 그 이상 커지려 하면 더이상 커지지 않게 됨을 볼 수 있다.<br><br>
+<img src= "https://github.com/yeonsoochoi/OS/blob/master/images/project02/p2_memory_limit_2.png" width = "600px">
+<br><br>
 memory를 현재 사용중인 메모리보다 큰 수로 지정한다면, limit지정이 되지만, 더 작은 수로 지정하려하면 실패함을 볼 수 있다.
 <br>
-![스크린샷_2020-06-07_오후_9.14.46](/uploads/44b682b871a0c2c11b472dc87b47ce1a/스크린샷_2020-06-07_오후_9.14.46.png)
-<br>
-존재하지 않는 pid를 입력하거나 limit으로 음수를 입력할 때 실패함을 볼 수 있다.
+존재하지 않는 pid를 입력하거나 limit으로 음수를 입력할 때에도 실패함을 볼 수 있다.
 
 ## 6.4 Shared Memory
-![shared_memory_test](/uploads/7f40c2cdd5b4c535c9d98956dd0fbdc7/shared_memory_test.png)
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/p2_shmem.png" width = "600px">
 <br>
-p2_shemem_test 실행<br>
-예제와 같이 올바르게 시행됨을 볼 수 있다.<br><br>
+p2_shemem_test 실행<br><br>
+예제와 같이 올바르게 시행됨을 볼 수 있다.(p2_shmem_test.c 참조)<br><br>
 
 ## 6.5 Process Manager
-![pmanager](/uploads/cc92a26acd78a97149002c1a5fb156c2/pmanager.png)
-<br>
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/pmanager.png" width = "600px">
+<br><br>
 처음 Input password가 알맞는 학번인 경우에만 pmanager를 실행할 수 있다.<br><br>
 list 입력 시 프로세스의 이름, pid, 실행 후 지난 시간, 스택용 페이지의 개수, 할당받은 메모리의 크기, 메모리의 최대 제한을 확인할 수 있다.<br><br>
 execute 명령어로 path경로에 위치한프로그램을 실행한다.<br><br>
@@ -971,11 +973,11 @@ kill 명령어로 실행중인 프로세스를 끝낼 수 있다.<br><br>
 exit 명령어로 pmanager를 종료할 수 있다.<br><br>
 
 ## 6.6 추가
-![list_끝난_애_회수](/uploads/6e92bfd1889f926abf0c9f189a10dcc6/list_끝난_애_회수.png)
-<br>
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/additional_1.png" width = "600px">
+<br><br>
 프로세스가 실행중엔 list시 그 목록에 나타나지만, 프로세스가 끝나면 목록에서 사라짐을 볼 수 있다.<br><br>
-![list_stacksize](/uploads/d1340e8b189b6b09fe853cea84639c3f/list_stacksize.png)
-<br>
+<img src="https://github.com/yeonsoochoi/OS/blob/master/images/project02/additional_2.png" width = "600px">
+<br><br>
 list로 확인해보면, p2_stack_test 실행 시 입력한 값에 따라 stak pages가 바뀌는 것을 볼 수 있다.<br><br>
 
 
