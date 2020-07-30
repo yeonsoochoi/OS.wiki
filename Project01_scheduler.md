@@ -616,14 +616,19 @@ user가 yield()나 sleep()을 호출했을 시 해당 프로세스의 큐를 L0,
 # 6. 실행결과
 ## 6.1 multilevel sceduling
 ### 1. [test1]<br>
+
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_1(1).png" width="200px">
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_1(2).png" width="200px"> <br>
 짝수 pid를 가진 프로세스들이 라운드로빈 방식으로 출력이 되고 이후 홀수 pid를 가진 프로세스들이 FCFS방식으로 출력이 됨을 볼 수 있다.<br><br>
+
 ### 2. [test2]<br>
+
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_2.png" width="400px"><br>
 짝수 프로세스들이 먼저 끝나고, 그 다음 홀수 프로레스가 끝남을 볼 수 있다.<br>
 또한 짝수 프로세스들 중 pid가 더 작은 프로세스가 먼저 출력되고, 홀수 프로세스들 중에서도 pid가 더 작은 프로세스가 먼저 출력이됨을 확인할 수 있다.<br><br>
+
 ### 3. [test3]<br>
+
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/multilevel_example_3.png" width="200px"><br>
 test code에 sleep이 존재하고, sleeping 상태의 프로세스는 고려하지 않기 때문에, [test2]처럼 짝수가 홀수보다 먼저 출력이 되고, 짝수끼리 또는 홀수끼리는 pid가 작은 프로세스먼저 출력이 되는 순서가 반복됨을 볼 수 있다.<br><br>
 
@@ -635,38 +640,38 @@ k=3일때는 L0,L1,L2 까지만 사용하고, K=5일때는 L0부터 L4까지 사
 k=3
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_1(k=3).png" width="200px">
 k=5
-<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_1(k=5).png" width="200px"><br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_1(k=5).png" width="200px"><br><br>
 모든 프로세스가 자신에게 주어진 quantum을 전부 쓰고, 비슷한 시기에 낮은 레벨로 내려가기 때문에 프로세스들이 모두 비슷한 시기에 끝이난다. 때문에 프로그램을 실행할 때 마다 프로세스들이 순서없이 출력된다.<br><br>
 ### 2. [test2]<br>
 k=3
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_2(k=3).png" width="200px">
 k=5
-<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_2(k=5).png" width="200px"><br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_2(k=5).png" width="200px"><br><br>
 전체적인 시간 사용량은 결국 비슷해지기 때문에 끝 나는 시간이 비슷함을 볼 수 있다.<br><br>
 ### 3. [test3]<br>
 k=3
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_3(k=3).png" width="200px">
 k=5
-<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_3(k=5).png" width="200px"><br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_3(k=5).png" width="200px"><br><br>
 yield가 호출될 때 마다 큐 level을 L0로 초기화하기 때문에, 루프를 돌 때 마다 yield()를 호출하는 이 예시에선 L0만을 사용하게된다.<br> 
 이들 중 priority가 높은 값은 pid가 큰 값이므로, pid가 큰 값부터 내림차순으로 순차적으로 출력됨을 볼 수 있다.<br><br>
 ### 4. [test4]<br>
 k=3
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_4(k=3).png" width="200px">
 k=5
-<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_4(k=5).png" width="200px"><br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_4(k=5).png" width="200px"><br><br>
 sleep을 매번 호출하기 때문에 [test3]예시처럼 L0만 사용하게되고 pid가 높은 프로세스에게 높은 priority를 주었기 때문에, pid가 높은 값부터 내림차순으로 한번에 출력이 되는 것을 볼 수 있다.<br><br>
 ### 5. [test5]<br>
 k=3
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_5(k=3).png" width="200px">
 k=5
-<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_5(k=5).png" width="200px"><br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_5(k=5).png" width="200px"><br><br>
 오름차순으로 출력이 됨을 볼 수 있다.<br><br>
 ### 6. [test6]<br>
 k=3
 <img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_6(k=3).png" width="200px">
 k=5
-<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_6(k=5).png" width="200px"><br>
+<img src = "https://github.com/yeonsoochoi/OS/blob/master/images/project01/mlfq_example_6(k=5).png" width="200px"><br><br>
 setpriority가 올바른 호출이면 0, 해당 pid가 없거나, 부모가 자식의 priority를 세팅하는 경우가 아니라면 -1, pid가 0 이상 10 이하가 아닐 경우 -2를 반환하기 때문에, wrong message가 출력되지 않고 Done 메세지가 정상적으로 출력됨을 볼 수 있다.<br><br>
 
 
