@@ -375,29 +375,27 @@ min_odd_pid(void)
 				if(num == -1)
 					priority_boosting_nolock();
 				else{
-					tmp = select_p(num); 
-					if(tmp -> ticks > ((2*num)+4)){ 
+                                     tmp = select_p(num); 
+				     if(tmp -> ticks > ((2*num)+4)){ 
 						
-                        if(num != MLFQ_K){ 
-							tmp->queue = num+1;
-                            tmp->ticks = 0;
-                        } 
-						else
-							tmp->lastqueue = 1;
-
-						continue;
-					}
-					else{ 
+                                          if(num != MLFQ_K){ 
+						tmp->queue = num+1;
+                                                tmp->ticks = 0;
+                                          } 
+					  else tmp->lastqueue = 1;
+					  continue;
+				      }
+				      else{ 
 						choice = tmp;
-					}
+				      }
 				}
 			}
 			c->proc = choice;
-      		switchuvm(choice);
-      		choice->state = RUNNING;
+      		        switchuvm(choice);
+      		        choice->state = RUNNING;
 
-      		swtch(&(c->scheduler), choice->context);
-      		switchkvm();
+      		        swtch(&(c->scheduler), choice->context);
+      		        switchkvm();
 			c->proc = 0;
 		}
 		release(&ptable.lock);
