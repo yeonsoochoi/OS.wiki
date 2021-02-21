@@ -143,8 +143,8 @@ sys_getlev(void)
 int
 setpriority(int pid, int priority)
 {
-	struct proc *p;
-	struct proc *current_p = myproc();
+    struct proc *p;
+    struct proc *current_p = myproc();
     int onoff = 1;
   	 
     if(priority < 0 || priority > 10){
@@ -152,11 +152,11 @@ setpriority(int pid, int priority)
     }
     for(p = ptable.proc; p< &ptable.proc[NPROC]; p++){
         
-		if(p->pid == pid && p->pid > 0)
+	if(p->pid == pid && p->pid > 0)
             onoff = 0;
     }
 	if(onoff)
-		return -1;
+	    return -1;
 	
 	onoff = 1;
 	for(p = ptable.proc; p< &ptable.proc[NPROC]; p++){
@@ -181,8 +181,8 @@ sys_setpriority(void)
     int pid, priority;
     if(argint(0,&pid) < 0)
         return -1;
-	 if(argint(1,&priority) < 0)
-		 return -1; 
+    if(argint(1,&priority) < 0)
+	return -1; 
     return setpriority(pid, priority);
 }
 ```
