@@ -70,8 +70,8 @@ SYSCALL(setpriority)
 defs.h
 ```c
 void            yield(void);
-int				getlev(void);
-int				setpriority(int,int);
+int		getlev(void);
+int		setpriority(int,int);
 ```
 syscall.h
 ```c
@@ -87,7 +87,7 @@ extern int sys_getlev(void);
 extern int sys_setpriority(void);
 
 static int (*syscalls[])(void) = {
-[SYS_yield]	  sys_yield,
+[SYS_yield]   sys_yield,
 [SYS_getlev]  sys_getlev,
 [SYS_setpriority] sys_setpriority,
 }
@@ -218,8 +218,8 @@ extern const int time_limit;
 ### trap.c
 ```c
 const int time_limit = 100;
-	enum queueLevel queue_L;
-	int quantum[5]={ 4, 6, 8, 10, 12};
+enum queueLevel queue_L;
+int quantum[5]={ 4, 6, 8, 10, 12};
 ```
 
 ## 4.3 Makefile
@@ -227,7 +227,7 @@ const int time_limit = 100;
 테스트 파일의 이름이 test.c라면 Makefile파일에 다음과 같이 추가해준다.
 ```c
 UPROGS=\
-	...
+    ...
 	
     _test\
     
@@ -239,7 +239,7 @@ EXTRA=\
     mkfs.c ulib.c user.h cat.c echo.c forktest.c grep.c kill.c\
 	...
 	... test.c\
-	README dot-bochsrc *.pl toc.* runoff runoff1 runoff.list\
+    README dot-bochsrc *.pl toc.* runoff runoff1 runoff.list\
 	.gdbinit.tmpl gdbutil\
 
 ```
